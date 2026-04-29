@@ -67,7 +67,7 @@
               <el-link type="primary" :underline="false" @click="openDetail(row)">{{ row.versionName }}</el-link>
             </template>
           </el-table-column>
-          <el-table-column prop="versionCode" label="版本号" width="120" />
+          <el-table-column prop="versionCode" label="版本号" width="160" show-overflow-tooltip />
           <el-table-column prop="status" label="状态" width="100">
             <template #default="{ row }">
               <el-tag :type="getStatusType(row.status)" size="small">
@@ -75,9 +75,9 @@
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="releaseTime" label="发布时间" width="160">
+          <el-table-column prop="releaseTime" label="发布时间" width="120">
             <template #default="{ row }">
-              {{ formatDateTime(row.releaseTime) }}
+              {{ formatDate(row.releaseTime) }}
             </template>
           </el-table-column>
           <el-table-column label="操作" width="240" fixed="right">
@@ -193,8 +193,8 @@
             <el-descriptions-item label="负责人">{{ currentVersion.ownerId || '未设置' }}</el-descriptions-item>
             <el-descriptions-item label="发布目标" :span="2" style="white-space: pre-wrap;">{{ currentVersion.goal || '暂无目标' }}</el-descriptions-item>
             <el-descriptions-item label="描述" :span="2" style="white-space: pre-wrap;">{{ currentVersion.description || '暂无描述' }}</el-descriptions-item>
-            <el-descriptions-item label="计划开始">{{ formatDateTime(currentVersion.planStartTime) }}</el-descriptions-item>
-            <el-descriptions-item label="计划结束">{{ formatDateTime(currentVersion.planEndTime) }}</el-descriptions-item>
+            <el-descriptions-item label="计划开始">{{ formatDate(currentVersion.planStartTime) }}</el-descriptions-item>
+            <el-descriptions-item label="计划结束">{{ formatDate(currentVersion.planEndTime) }}</el-descriptions-item>
             <el-descriptions-item label="实际发版时间" :span="2">{{ formatDateTime(currentVersion.releaseTime) }}</el-descriptions-item>
             <el-descriptions-item label="已关联需求" :span="2">
               <el-tag v-for="item in linkedRequirements" :key="item.id" class="tag-gap" size="small" type="primary">
@@ -212,7 +212,7 @@
         </el-tab-pane>
         <el-tab-pane label="操作日志" name="log">
           <el-timeline v-if="actionLogs.length > 0">
-            <el-timeline-item v-for="log in actionLogs" :key="log.id" :timestamp="log.createTime" placement="top">
+            <el-timeline-item v-for="log in actionLogs" :key="log.id" :timestamp="formatDateTime(log.createTime)" placement="top">
               <el-card>
                 <h4>{{ formatOperator(log.operatorId) }} {{ log.actionType }}</h4>
                 <p v-if="log.fieldName">
@@ -225,7 +225,7 @@
         </el-tab-pane>
         <el-tab-pane label="发版记录" name="release">
           <el-timeline v-if="releaseLogs.length > 0">
-            <el-timeline-item v-for="log in releaseLogs" :key="log.id" :timestamp="log.releaseTime" placement="top">
+            <el-timeline-item v-for="log in releaseLogs" :key="log.id" :timestamp="formatDateTime(log.releaseTime)" placement="top">
               <el-card>
                 <h4>{{ formatOperator(log.releaseUserId) }} 执行发版</h4>
                 <pre class="release-log">{{ log.logContent }}</pre>
@@ -341,7 +341,19 @@ function getStatusType(status) {
 }
 
 function formatDateTime(value) {
-  return value || '未设置'
+  if (!value) return '未设置'
+  if (typeof value === 'string') {
+    return value.replace('T', ' ').split('.')[0]
+  }
+  return value
+}
+
+function formatDate(value) {
+  if (!value) return '未设置'
+  if (typeof value === 'string') {
+    return value.split('T')[0]
+  }
+  return value
 }
 
 function formatOperator(userId) {
