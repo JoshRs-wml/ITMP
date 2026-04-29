@@ -1,0 +1,4 @@
+backend/target/
+frontend/dist/
+backend/*.log
+frontend/*.log

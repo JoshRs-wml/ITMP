@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+spring:
+  application:
+    name: item-lite
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/item_lite?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+jwt:
+  secret: item-lite-secret-key-item-lite-secret-key
+  expire-seconds: 86400
+attachment:
+  storage-path: storage/attachments

@@ -1,0 +1,172 @@
+{
+  "total": 33,
+  "passed": 33,
+  "failed": 0,
+  "results": [
+    {
+      "name": "login_token",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "project_create",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "project_update",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "project_update_log",
+      "passed": true,
+      "detail": "logId=226"
+    },
+    {
+      "name": "project_status_done",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "project_done_block_update",
+      "passed": true,
+      "detail": "code=500, message=已完成项目不能再修改"
+    },
+    {
+      "name": "requirement_create",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "requirement_update",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "requirement_update_log",
+      "passed": true,
+      "detail": "logId=229"
+    },
+    {
+      "name": "requirement_status_done",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "requirement_done_block_update",
+      "passed": true,
+      "detail": "code=500, message=已完成需求不能再修改"
+    },
+    {
+      "name": "product_create",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "product_update",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "product_update_log",
+      "passed": true,
+      "detail": "logId=235"
+    },
+    {
+      "name": "version_create",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "version_related_requirement_create",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "version_related_task_create",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "task_workhours_update",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "task_workhours_update_second",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "task_workhours_accumulate",
+      "passed": true,
+      "detail": "workHours=5"
+    },
+    {
+      "name": "version_update",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "version_bind_requirements",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "version_bind_tasks",
+      "passed": true,
+      "detail": "code=200"
+    },
+    {
+      "name": "version_bind_requirement_persisted",
+      "passed": true,
+      "detail": "versionId=13"
+    },
+    {
+      "name": "version_bind_task_persisted",
+      "passed": true,
+      "detail": "versionId=13"
+    },
+    {
+      "name": "version_update_log",
+      "passed": true,
+      "detail": "logId=239"
+    },
+    {
+      "name": "version_bind_requirement_log",
+      "passed": true,
+      "detail": "logId=243"
+    },
+    {
+      "name": "version_bind_task_log",
+      "passed": true,
+      "detail": "logId=244"
+    },
+    {
+      "name": "version_release",
+      "passed": true,
+      "detail": "code=200, message=成功"
+    },
+    {
+      "name": "version_release_block_update",
+      "passed": true,
+      "detail": "code=500, message=已发布版本不能再修改"
+    },
+    {
+      "name": "version_release_block_bind",
+      "passed": true,
+      "detail": "code=500, message=已发布版本不能再修改"
+    },
+    {
+      "name": "version_release_updates_requirement_status",
+      "passed": true,
+      "detail": "status=RELEASED"
+    },
+    {
+      "name": "released_requirement_block_update",
+      "passed": true,
+      "detail": "code=500, message=已完成需求不能再修改"
+    }
+  ]
+}
