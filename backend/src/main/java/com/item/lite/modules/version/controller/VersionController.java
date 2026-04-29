@@ -90,4 +90,13 @@ public class VersionController {
             return "ADMIN";
         }
     }
+
+    private Long getCurrentUserId() {
+        Long userId = 1L;
+        try {
+            userId = ((com.item.lite.common.security.LoginUser) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUserId();
+        } catch (Exception ignored) {
+        }
+        return userId;
+    }
 }

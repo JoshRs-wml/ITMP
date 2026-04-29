@@ -498,37 +498,41 @@ async function submitForm() {
   delete payload.requirementIds
   delete payload.taskIds
 
-  if (form.id) {
-    await updateVersion(form.id, payload)
-  } else {
-    const res = await createVersion(payload)
-    if (res.code === 200) {
-      versionId = res.data.id
+  try {
+    if (form.id) {
+      await updateVersion(form.id, payload)
     } else {
-      return
+      const res = await createVersion(payload)
+      if (res.code === 200) {
+        versionId = res.data.id
+      } else {
+        return
+      }
     }
-  }
 
-  if (versionId) {
-    try {
-      await Promise.all([
-        bindVersionRequirements(versionId, form.requirementIds || []),
-        bindVersionTasks(versionId, form.taskIds || [])
-      ])
-    } catch (error) {
-      console.error('绑定需求或任务失败:', error)
+    if (versionId) {
+      try {
+        await Promise.all([
+          bindVersionRequirements(versionId, form.requirementIds || []),
+          bindVersionTasks(versionId, form.taskIds || [])
+        ])
+      } catch (error) {
+        console.error('绑定需求或任务失败:', error)
+      }
     }
-  }
 
-  ElMessage.success('保存成功')
-  dialogVisible.value = false
-  await loadData()
-  if (form.id && currentVersion.value.id === form.id) {
-    currentVersion.value = {
-      ...currentVersion.value,
-      ...form
+    ElMessage.success('保存成功')
+    dialogVisible.value = false
+    await loadData()
+    if (form.id && currentVersion.value.id === form.id) {
+      currentVersion.value = {
+        ...currentVersion.value,
+        ...form
+      }
+      await loadLogs()
     }
-    await loadLogs()
+  } catch (error) {
+    console.error('保存版本失败:', error)
   }
 }
 
@@ -733,4 +737,3 @@ onMounted(() => {
   gap: 12px;
 }
 </style>
-

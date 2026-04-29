@@ -53,12 +53,22 @@ public class VersionService {
 
     public Version save(Version version, Long userId, String roleCode) {
         requireManagerRole(roleCode, "只有产品经理或管理员可以创建版本");
+        validateVersionForSave(version);
         version.setId(null);
+        version.setVersionName(version.getVersionName().trim());
+        version.setVersionCode(version.getVersionCode().trim());
         if (version.getStatus() == null || version.getStatus().isBlank()) {
             version.setStatus("PLANNING");
         }
+        if (version.getGoal() != null) {
+            version.setGoal(version.getGoal().trim());
+        }
+        if (version.getDescription() != null) {
+            version.setDescription(version.getDescription().trim());
+        }
+        version.setReleaseTime(null);
         version.setCreateBy(userId == null ? 1L : userId);
-        versionMapper.insert(version);
+        versionMapper.insertVersion(version);
         return version;
     }
 
@@ -239,6 +249,22 @@ public class VersionService {
     private void requireManagerRole(String roleCode, String message) {
         if (!"ADMIN".equals(roleCode) && !"PM".equals(roleCode)) {
             throw new RuntimeException(message);
+        }
+    }
+
+    private void validateVersionForSave(Version version) {
+        if (version == null) {
+            throw new RuntimeException("版本数据不能为空");
+        }
+        if (version.getVersionName() == null || version.getVersionName().isBlank()) {
+            throw new RuntimeException("请输入版本名称");
+        }
+        if (version.getVersionCode() == null || version.getVersionCode().isBlank()) {
+            throw new RuntimeException("请输入版本号");
+        }
+        if (version.getPlanStartTime() != null && version.getPlanEndTime() != null
+                && version.getPlanStartTime().isAfter(version.getPlanEndTime())) {
+            throw new RuntimeException("计划开始时间不能晚于计划结束时间");
         }
     }
 
